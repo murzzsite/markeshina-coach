@@ -122,6 +122,7 @@ ul { list-style: none; }
 .hero__stats { display: flex; gap: 32px; flex-wrap: wrap; }
 .stat { display: flex; flex-direction: column; }
 .stat__num { font-family: var(--font-head); font-size: 2rem; font-weight: 800; color: var(--navy); display: inline; }
+.stat__num-text { font-family: var(--font-head); font-size: 1.25rem; font-weight: 800; color: var(--navy); line-height: 1.25; }
 .stat__plus { font-family: var(--font-head); font-size: 2rem; font-weight: 800; color: var(--gold); }
 .stat__label { font-size: 0.85rem; color: var(--text-mute); max-width: 150px; margin-top: 4px; }
 
@@ -151,6 +152,10 @@ section h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 800; margin-b
 
 /* ===== ADVANTAGES ===== */
 .advantages { background: var(--bg-alt); }
+.about-intro { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: center; margin: 32px 0 48px; }
+.about-photo { width: 220px; height: 280px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+.about-intro__lead { font-family: var(--font-head); font-weight: 800; font-size: 1.2rem; color: var(--navy); margin-bottom: 10px; }
+.about-intro__text p:not(.about-intro__lead) { color: var(--text-mute); max-width: 620px; }
 .adv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
 .adv {
   background: var(--card);
@@ -221,6 +226,54 @@ section h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 800; margin-b
 .step h3 { font-size: 1rem; margin-bottom: 8px; }
 .step p { color: var(--text-mute); font-size: 0.88rem; }
 
+/* ===== REVIEWS ===== */
+.reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 32px; }
+.review-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.review-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--gold-soft); }
+.review-card__icon {
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  background: rgba(184, 137, 74, 0.12);
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.review-card__num { font-family: var(--font-head); font-weight: 800; font-size: 2rem; color: var(--navy); }
+.review-card p { color: var(--text-mute); font-size: 0.95rem; }
+.review-card__link { margin-top: 10px; font-weight: 700; color: var(--gold); font-size: 0.9rem; }
+
+/* ===== VISION ===== */
+.vision { background: var(--navy); color: #fff; }
+.vision .section-eyebrow { color: var(--gold-soft); }
+.vision h2 { color: #fff; }
+.vision-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 36px; }
+.vision-item {
+  position: relative;
+  padding: 18px 20px 18px 48px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+.vision-item::before {
+  content: '✓';
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  color: var(--gold-soft);
+  font-weight: 800;
+}
+
 /* ===== AUDIENCE ===== */
 .audience { background: var(--bg-alt); }
 .audience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
@@ -279,7 +332,8 @@ section h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 800; margin-b
 .footer__links, .footer__socials { display: flex; flex-direction: column; gap: 12px; }
 .footer__links a, .footer__socials a { color: var(--text-mute); font-size: 0.92rem; font-weight: 600; }
 .footer__links a:hover, .footer__socials a:hover { color: var(--navy); }
-.footer__bottom { padding: 22px 24px; font-size: 0.82rem; color: var(--text-mute); }
+.footer__bottom { padding: 22px 24px; font-size: 0.82rem; color: var(--text-mute); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.footer__requisites { color: var(--text-mute); opacity: 0.75; }
 
 /* ===== FAB ===== */
 .fab {
@@ -331,9 +385,13 @@ section h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 800; margin-b
 @media (max-width: 900px) {
   .hero__inner { grid-template-columns: 1fr; }
   .hero__cta { flex-direction: column; align-items: stretch; }
+  .about-intro { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .about-intro__text p:not(.about-intro__lead) { max-width: 100%; }
   .adv-grid, .products-grid { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .audience-grid { grid-template-columns: 1fr; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .vision-grid { grid-template-columns: 1fr; }
   .form-wrap { grid-template-columns: 1fr; }
   .pricing-row { grid-template-columns: 1.5fr 1fr; }
   .pricing-row span:nth-child(2) { display: none; }

@@ -85,7 +85,7 @@
   });
 
   const targets = document.querySelectorAll(
-    '.adv, .product, .step, .audience-card, .faq__item, .form, .hero__card'
+    '.adv, .product, .step, .audience-card, .faq__item, .form, .hero__card, .review-card, .vision-item'
   );
   targets.forEach(el => el.classList.add('reveal'));
   const io = new IntersectionObserver(entries => {
